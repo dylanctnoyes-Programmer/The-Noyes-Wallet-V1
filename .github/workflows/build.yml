@@ -1,0 +1,32 @@
+name: Build Noyes Wallet Web App
+
+on:
+  workflow_dispatch: # Zorgt ervoor dat je de build handmatig kunt starten met één klik
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code ophalen uit repository
+        uses: actions/checkout@v4
+
+      - name: NodeJS instellen
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Dependencies installeren
+        run: npm ci || npm install
+
+      - name: Bouw de bruikbare web-app
+        run: npm run build --if-present
+
+      - name: Sla de bruikbare bestanden op als download
+        uses: actions/upload-artifact@v4
+        with:
+          name: Noyes-Wallet-V1-Web-Build
+          path: |
+            dist/
+            build/
+            .next/
