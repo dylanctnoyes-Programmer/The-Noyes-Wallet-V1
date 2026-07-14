@@ -1,0 +1,5 @@
+{
+  "name": "Sovereign Core Wallet",
+  "description": "A digital ecosystem wallet with IBAN off-ramp functionality, token management, and secure transfers.",
+  "requestFramePermissions": []
+}
